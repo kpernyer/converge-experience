@@ -1,0 +1,25 @@
+[package]
+name = "converge-experience"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Kenneth Pernyer <kenneth@aprio.one>"]
+description = "Experience store implementations for the Converge platform"
+license = "MIT"
+repository = "https://github.com/kpernyer/converge-experience"
+keywords = ["converge", "ledger", "experience", "audit", "event-sourcing"]
+categories = ["database"]
+
+[dependencies]
+converge-core = { path = "../converge-core/converge-core", version = "1.0.2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+surrealdb = { version = "1", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
+
+[features]
+default = []
+surrealdb = ["dep:surrealdb", "dep:tokio"]
+
+[dev-dependencies]
+proptest = "1.4"
